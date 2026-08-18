@@ -1,0 +1,189 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #050505;
+    color: #ffffff;
+    overflow-x: hidden;
+    font-family: sans-serif;
+}
+
+/* --- Dynamic Fonts --- */
+.font-cinematic { font-family: 'Righteous', cursive; }
+.font-blockbuster { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; }
+.font-comic { font-family: 'Permanent Marker', cursive; }
+.font-sub { font-family: 'Righteous', cursive; letter-spacing: 1px; }
+
+/* --- Global Particles Background --- */
+#particles-js {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 0;
+}
+.particle {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    animation: float 5s infinite alternate ease-in-out;
+}
+@keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 0.3; }
+    100% { transform: translateY(-50px) scale(1.5); opacity: 0.8; }
+}
+
+/* --- Scroll Animations --- */
+.scroll-anim {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.scroll-anim.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 1. Hero Section */
+#hero {
+    height: 100vh; display: flex; justify-content: center; align-items: center; text-align: center;
+    position: relative; overflow: hidden; background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%); z-index: 1;
+}
+.stage-container {
+    position: absolute; bottom: 20%; width: 200px; height: 400px;
+    display: flex; justify-content: center; align-items: flex-end;
+    animation: stage-move 6s infinite alternate ease-in-out; z-index: 2;
+}
+.spotlight {
+    position: absolute; bottom: 0; width: 300px; height: 150vh;
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.4) 0%, transparent 100%);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%); z-index: -1; 
+}
+.mj-gif { width: 150px; height: auto; transition: transform 0.1s; }
+.flip-mj { transform: scaleX(-1); }
+@keyframes stage-move {
+    0% { left: -10%; }
+    100% { left: 80%; }
+}
+.hero-content { position: relative; z-index: 10; pointer-events: none; margin-top: -20vh; }
+.hero-content h1 { font-size: 5rem; color: #f1c40f; text-shadow: 0 0 20px #f1c40f; margin-bottom: 10px; }
+.hero-content p { font-size: 1.5rem; color: #bdc3c7; }
+
+
+/* 2. Gallery Section (Updated for 10 Photos Grid) */
+#gallery { 
+    padding: 80px 20px; 
+    text-align: center; 
+    background-color: #111; 
+    z-index: 1; 
+    position: relative; 
+}
+#gallery h2 { 
+    color: #e74c3c; 
+    margin-bottom: 40px; 
+    font-size: 3.5rem; 
+}
+
+/* Naya Grid Layout 5x2 ke liye */
+.carousel { 
+    display: grid; 
+    grid-template-columns: repeat(5, 1fr); /* 1 line mein exactly 5 columns */
+    gap: 20px; 
+    padding: 20px; 
+    max-width: 1400px; /* Center mein rakhne ke liye */
+    margin: 0 auto;
+}
+
+.polaroid { 
+    background: white; 
+    padding: 10px 10px 20px 10px; 
+    border-radius: 5px; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: 100%; /* Grid ke cell ke hisaab se width lega */
+}
+
+.polaroid:hover { 
+    transform: translateY(-15px) scale(1.05) rotate(2deg); 
+    z-index: 10;
+}
+
+.polaroid img { 
+    width: 100%; 
+    height: 200px; /* Height theek ki hai taaki 10 photos properly fit hon */
+    object-fit: cover; 
+    border: 1px solid #ddd; 
+    background: #333; 
+}
+
+.polaroid p { 
+    color: #000; 
+    font-size: 1.2rem; 
+    margin-top: 10px; 
+}
+
+/* --- Mobile / Laptops ke liye Responsive Setup --- */
+@media (max-width: 1200px) {
+    .carousel { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 992px) {
+    .carousel { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+    .carousel { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+    .carousel { grid-template-columns: repeat(1, 1fr); }
+}
+
+
+/* 3. Interactive Swag (Mini Game) */
+#interactive { padding: 100px 20px; text-align: center; position: relative; overflow: hidden; z-index: 1; }
+#interactive h2 { font-size: 3rem; margin-bottom: 10px; }
+.swag-meter-container {
+    width: 300px; height: 30px; border: 3px solid #fff; border-radius: 15px;
+    margin: 0 auto 30px auto; overflow: hidden; background: #222;
+}
+#swag-bar {
+    width: 0%; height: 100%; background: linear-gradient(90deg, #ff0000, #f1c40f, #00d2ff);
+    transition: width 0.1s linear;
+}
+.action-btn {
+    background: transparent; color: #fff; border: 2px solid #fff;
+    padding: 15px 40px; font-size: 1.5rem; cursor: pointer; border-radius: 8px;
+    transition: 0.3s;
+}
+.action-btn:hover { background: #00d2ff; border-color: #00d2ff; color: #000; box-shadow: 0 0 20px #00d2ff; }
+.action-btn:active { transform: scale(0.95); } /* Click feel */
+
+#swag-glasses {
+    font-size: 8rem; position: absolute; top: -200px; left: 50%;
+    transform: translateX(-50%); transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.drop-glasses { top: 35% !important; }
+
+#bhai-dialogue {
+    position: absolute; top: 60%; left: 50%; transform: translate(-50%, -50%) scale(0);
+    font-size: 4rem; color: #f1c40f; text-shadow: 4px 4px 0px #e74c3c;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.show-dialogue { transform: translate(-50%, -50%) scale(1) !important; }
+
+/* Screen Shake Animation */
+.shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes shake {
+  10%, 90% { transform: translate3d(-5px, 0, 0); }
+  20%, 80% { transform: translate3d(5px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-10px, 0, 0); }
+  40%, 60% { transform: translate3d(10px, 0, 0); }
+}
+
+/* 4. Wishes Section */
+#wishes { padding: 100px 20px; text-align: center; background: linear-gradient(to top, #000, #111); z-index: 1; position: relative; }
+#wishes h2 { font-size: 3rem; margin-bottom: 30px; }
+.wish-card {
+    max-width: 600px; margin: 0 auto; padding: 40px; background: rgba(255,255,255,0.05);
+    border-radius: 15px; border-top: 2px solid #f1c40f; font-size: 1.5rem; line-height: 1.8;
+}

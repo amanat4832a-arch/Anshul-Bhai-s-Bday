@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <!-- Importing 3 Different Cool Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating Particles Container -->
+    <div id="particles-js"></div>
+
+    <!-- 1. The Grand Entry -->
+    <section id="hero" class="scroll-anim">
+        <div class="stage-container">
+            <div class="spotlight"></div>
+            <!-- Ensure Moon_walk.gif is in your folder -->
+            <img src="Moon_walk.gif" alt="MJ Moonwalk" class="mj-gif" id="mj-gif">
+        </div>
+        <div class="hero-content">
+            <h1 class="glitch font-cinematic">Happy Birthday Bhai!</h1>
+            <p class="font-sub">The Ultimate Crossover: MJ's Groove & Bhai's Swag</p>
+        </div>
+    </section>
+
+    <!-- 2. Blockbuster Memories -->
+    <section id="gallery" class="scroll-anim">
+        <h2 class="font-blockbuster">Blockbuster Memories</h2>
+        <div class="carousel">
+    <!-- Photo 1 se 5 (Pehli Row) -->
+    <div class="polaroid"><img src="photo1.jpeg" alt="Memory 1"><p class="font-comic">Yaarana</p></div>
+    <div class="polaroid"><img src="photo2.jpeg" alt="Memory 2"><p class="font-comic">Masti</p></div>
+    <div class="polaroid"><img src="photo3.jpeg" alt="Memory 3"><p class="font-comic">Cute</p></div>
+    <div class="polaroid"><img src="photo4.jpeg" alt="Memory 4"><p class="font-comic">Enjoy</p></div>
+    <div class="polaroid"><img src="photo5.jpeg" alt="Memory 5"><p class="font-comic">Bond</p></div>
+
+    <!-- Photo 6 se 10 (Dusri Row) -->
+    <div class="polaroid"><img src="photo6.jpeg" alt="Memory 6"><p class="font-comic">Sleep</p></div>
+    <div class="polaroid"><img src="photo7.jpeg" alt="Memory 7"><p class="font-comic">Love</p></div>
+    <div class="polaroid"><img src="photo8.jpeg" alt="Memory 8"><p class="font-comic">Attitude</p></div>
+    <div class="polaroid"><img src="photo9.jpeg" alt="Memory 9"><p class="font-comic">Aura</p></div>
+    <div class="polaroid"><img src="photo10.jpeg" alt="Memory 10"><p class="font-comic">Style</p></div>
+</div>
+        </div>
+    </section>
+
+    <!-- 3. Interactive Swag (Upgraded to Mini-Game) -->
+    <section id="interactive" class="scroll-anim">
+        <h2 class="font-comic" style="color: #00d2ff;">Show Your Swag</h2>
+        <p style="margin-bottom: 20px; color: #aaa;">Click fast to fill the Swag Meter!</p>
+        
+        <div class="swag-meter-container">
+            <div id="swag-bar"></div>
+        </div>
+
+        <div class="buttons-container">
+            <button id="salman-btn" class="action-btn font-cinematic">Bhai Ka Swag 😎</button>
+        </div>
+        
+        <div id="swag-glasses">🕶️</div>
+        <div id="bhai-dialogue" class="font-blockbuster">SWAG SE SWAGAT!</div>
+    </section>
+
+    <!-- 4. The Final Cut -->
+    <section id="wishes" class="scroll-anim">
+        <h2 class="font-cinematic" style="color: #f1c40f;">The Final Cut</h2>
+        <div class="wish-card">
+            <p class="font-sub">Bhai, tujhe janamdin ki bohot bohot shubhkamnayein! <br> 
+            MJ jaisi energy aur Salman bhai jaisa attitude hamesha barkarar rahe. <br>
+            Have a blockbuster year ahead!</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
